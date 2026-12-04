@@ -2,35 +2,95 @@
 <html lang="ru">
 <head>
   <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
   <meta name="theme-color" content="#142B35">
-  <title>BELGO — доставка по Белоярскому</title>
+  <meta name="description" content="BELGO — объятный город, объятная доставка.">
   <link rel="manifest" href="manifest.webmanifest">
   <link rel="stylesheet" href="style.css">
+  <title>BELGO — Объятный город</title>
 </head>
 <body>
-  <header><div class="brand">BELGO<span>•</span></div><p>Твой город. Твоя доставка.</p></header>
-  <main>
-    <section class="intro"><h1>Что доставим сегодня?</h1><p>Тестовая версия сервиса доставки по Белоярскому</p></section>
-    <nav class="tabs">
-      <button data-role="client" class="active">Клиент</button>
-      <button data-role="courier">Курьер</button>
-      <button data-role="admin">Админ</button>
+  <div class="app-shell">
+    <header class="topbar">
+      <a class="brand" href="#" aria-label="BELGO — главная">
+        <span class="brand-mark">B</span><span>BELGO</span>
+      </a>
+      <button class="location" id="locationBtn" type="button"><span class="pin">⌖</span><span><small>Доставляем в</small><b>Белоярский</b></span><span class="chevron">⌄</span></button>
+      <button class="avatar" id="profileBtn" type="button" aria-label="Профиль">Е</button>
+    </header>
+
+    <main>
+      <section class="hero">
+        <div class="hero-copy">
+          <div class="eyebrow"><span class="live-dot"></span> СЕРВИС ДЛЯ СВОИХ</div>
+          <h1>Объятный город.<br><em>Объятная доставка.</em></h1>
+          <p>Нужное рядом — доставим с заботой.</p>
+          <button class="hero-cta" id="catalogBtn" type="button">Заказать доставку <span>↗</span></button>
+        </div>
+        <div class="hero-art" aria-hidden="true">
+          <div class="orbit orbit-one"></div><div class="orbit orbit-two"></div>
+          <div class="parcel">B<span>✳</span></div>
+          <div class="spark s1">✦</div><div class="spark s2">✳</div><div class="spark s3">·</div>
+        </div>
+      </section>
+
+      <section class="section" id="services">
+        <div class="section-heading"><div><span class="eyebrow dark">ВСЁ В ОДНОМ МЕСТЕ</span><h2>Что доставим?</h2></div><span class="section-note">Выбирай услугу</span></div>
+        <div class="service-grid">
+          <button class="service-card groceries" data-service="Магазины" type="button">
+            <span class="service-icon">🛍️</span><span class="service-title">Из магазинов</span><span class="service-desc">Продукты и покупки</span><span class="card-arrow">↗</span>
+          </button>
+          <button class="service-card ozon" data-service="Ozon" type="button">
+            <span class="service-icon">📦</span><span class="service-title">Заказы Ozon</span><span class="service-desc">Заберём и привезём</span><span class="card-arrow">↗</span>
+          </button>
+          <button class="service-card wb" data-service="Wildberries" type="button">
+            <span class="service-icon">🛒</span><span class="service-title">Заказы WB</span><span class="service-desc">Доставка до двери</span><span class="card-arrow">↗</span>
+          </button>
+          <button class="service-card parcel-card" data-service="Посылка" type="button">
+            <span class="service-icon">💌</span><span class="service-title">Передать посылку</span><span class="service-desc">От человека человеку</span><span class="card-arrow">↗</span>
+          </button>
+        </div>
+      </section>
+
+      <section class="wide-promo">
+        <div><span class="eyebrow">BELGO ДЛЯ БЕЛОЯРСКОГО</span><h2>Твой город.<br>Всё поближе.</h2><p>Заказывай нужное в пару касаний.</p></div>
+        <div class="promo-symbol">✳</div>
+      </section>
+
+      <section class="section how">
+        <div class="section-heading"><div><span class="eyebrow dark">ПРОСТО И УДОБНО</span><h2>Как это работает</h2></div></div>
+        <div class="steps">
+          <div class="step"><b>01</b><span>Выбираешь услугу</span></div>
+          <div class="step"><b>02</b><span>Указываешь адрес</span></div>
+          <div class="step"><b>03</b><span>Курьер доставляет</span></div>
+        </div>
+      </section>
+    </main>
+
+    <nav class="bottom-nav">
+      <button class="nav-item active" type="button"><span>⌂</span>Главная</button>
+      <button class="nav-item" id="ordersNav" type="button"><span>▤</span>Заказы</button>
+      <button class="nav-item" id="profileNav" type="button"><span>◯</span>Профиль</button>
     </nav>
-    <section id="client" class="panel">
-      <h2>Новый заказ</h2>
+  </div>
+
+  <div class="modal-backdrop" id="modalBackdrop" hidden>
+    <section class="order-modal" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
+      <button class="modal-close" id="modalClose" type="button" aria-label="Закрыть">×</button>
+      <span class="eyebrow dark">НОВЫЙ ЗАКАЗ</span>
+      <h2 id="modalTitle">Оформить доставку</h2>
+      <p class="modal-sub" id="modalSub">Оставь данные для тестового заказа.</p>
       <form id="orderForm">
-        <label>Что нужно доставить<select id="kind"><option>Покупки из магазина</option><option>Заказ из Ozon</option><option>Заказ из Wildberries</option><option>Посылка от человека</option></select></label>
-        <label>Откуда<input id="from" required placeholder="Адрес или пункт выдачи"></label>
-        <label>Куда<input id="to" required placeholder="Адрес доставки"></label>
-        <label>Комментарий<input id="note" placeholder="Например, позвонить при получении"></label>
-        <button class="primary" type="submit">Создать тестовый заказ</button>
+        <label>Услуга<select id="serviceSelect"><option>Магазины</option><option>Ozon</option><option>Wildberries</option><option>Посылка</option></select></label>
+        <label>Откуда забрать<input id="fromAddress" required placeholder="Например, магазин или пункт выдачи"></label>
+        <label>Куда доставить<input id="toAddress" required placeholder="Улица, дом, квартира"></label>
+        <label>Комментарий<textarea id="comment" rows="2" placeholder="Что важно знать курьеру?"></textarea></label>
+        <button class="submit-btn" type="submit">Создать тестовый заказ <span>→</span></button>
       </form>
+      <p class="demo-note">Демонстрация: заказ сохранится только в этом браузере. Курьер пока не получит его на другом устройстве.</p>
     </section>
-    <section id="courier" class="panel hidden"><h2>Заказы курьера</h2><div id="courierOrders"></div></section>
-    <section id="admin" class="panel hidden"><h2>Панель администратора</h2><p class="muted">Демонстрационный режим: заказы хранятся только в этом браузере.</p><div id="adminOrders"></div></section>
-    <section class="panel"><h2>Мои заказы</h2><div id="orders"></div></section>
-    <p class="disclaimer">Демонстрация BELGO. Заказы не отправляются реальным курьерам, оплата и интеграции пока не подключены.</p>
-  </main>
+  </div>
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
   <script src="app.js"></script>
-</body></html>
+</body>
+</html>

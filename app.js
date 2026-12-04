@@ -1,1 +1,28 @@
-const $=s=>document.querySelector(s);let orders=JSON.parse(localStorage.getItem('belgo_orders')||'[]');let role='client';const save=()=>{localStorage.setItem('belgo_orders',JSON.stringify(orders));render()};const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));function render(){const card=o=>`<div class="order"><strong>#${o.id} · ${esc(o.kind)}</strong><div>${esc(o.from)} → ${esc(o.to)}</div><p>${esc(o.note||'Без комментария')}</p><div class="status">${esc(o.status)}</div></div>`;$('#orders').innerHTML=orders.length?orders.slice().reverse().map(card).join(''):'<p class="muted">Пока заказов нет.</p>';$('#courierOrders').innerHTML=orders.filter(o=>o.status!=='Доставлен').map(o=>card(o)+`<button class="action" onclick="advance(${o.id})">Изменить статус</button>`).join('')||'<p class="muted">Активных заказов нет.</p>';$('#adminOrders').innerHTML=orders.map(card).join('')||'<p class="muted">Заказов пока нет.</p>'}function advance(id){const o=orders.find(x=>x.id===id);if(!o)return;o.status=o.status==='Новый'?'Курьер назначен':o.status==='Курьер назначен'?'В пути':'Доставлен';save()}window.advance=advance;$('#orderForm').addEventListener('submit',e=>{e.preventDefault();orders.push({id:Date.now(),kind:$('#kind').value,from:$('#from').value,to:$('#to').value,note:$('#note').value,status:'Новый'});e.target.reset();save();alert('Тестовый заказ создан')});document.querySelectorAll('[data-role]').forEach(b=>b.addEventListener('click',()=>{role=b.dataset.role;document.querySelectorAll('[data-role]').forEach(x=>x.classList.toggle('active',x===b));['client','courier','admin'].forEach(x=>$('#'+x).classList.toggle('hidden',x!==role))}));render();if('serviceWorker'in navigator)navigator.serviceWorker.register('./sw.js').catch(()=>{});
+const backdrop=document.getElementById('modalBackdrop');
+const form=document.getElementById('orderForm');
+const select=document.getElementById('serviceSelect');
+const toast=document.getElementById('toast');
+function notify(message){toast.textContent=message;toast.classList.add('show');clearTimeout(window.toastTimer);window.toastTimer=setTimeout(()=>toast.classList.remove('show'),2600)}
+function openOrder(service='Магазины'){select.value=service;backdrop.hidden=false;document.body.style.overflow='hidden'}
+function closeOrder(){backdrop.hidden=true;document.body.style.overflow=''}
+document.querySelectorAll('[data-service]').forEach(card=>card.addEventListener('click',()=>openOrder(card.dataset.service)));
+document.getElementById('catalogBtn').addEventListener('click',()=>document.getElementById('services').scrollIntoView({behavior:'smooth'}));
+document.getElementById('modalClose').addEventListener('click',closeOrder);
+backdrop.addEventListener('click',e=>{if(e.target===backdrop)closeOrder()});
+document.addEventListener('keydown',e=>{if(e.key==='Escape')closeOrder()});
+form.addEventListener('submit',e=>{
+ e.preventDefault();
+ const orders=JSON.parse(localStorage.getItem('belgo_demo_orders')||'[]');
+ const order={id:Date.now(),service:select.value,from:document.getElementById('fromAddress').value.trim(),to:document.getElementById('toAddress').value.trim(),comment:document.getElementById('comment').value.trim(),status:'Создан',createdAt:new Date().toLocaleString('ru-RU')};
+ orders.unshift(order);localStorage.setItem('belgo_demo_orders',JSON.stringify(orders));
+ form.reset();closeOrder();notify('Тестовый заказ создан!'); 
+});
+document.getElementById('ordersNav').addEventListener('click',()=>{
+ const orders=JSON.parse(localStorage.getItem('belgo_demo_orders')||'[]');
+ if(!orders.length){notify('Пока нет заказов');return}
+ notify('Заказов в этом браузере: '+orders.length);
+});
+document.getElementById('profileNav').addEventListener('click',()=>notify('Личный кабинет подключим следующим этапом'));
+document.getElementById('profileBtn').addEventListener('click',()=>notify('Профиль появится в следующей версии'));
+document.getElementById('locationBtn').addEventListener('click',()=>notify('Пока работаем в Белоярском'));
+if('serviceWorker' in navigator){window.addEventListener('load',()=>navigator.serviceWorker.register('./sw.js').catch(()=>{}))}
