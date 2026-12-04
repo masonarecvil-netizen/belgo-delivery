@@ -1,0 +1,36 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#142B35">
+  <title>BELGO — доставка по Белоярскому</title>
+  <link rel="manifest" href="manifest.webmanifest">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header><div class="brand">BELGO<span>•</span></div><p>Твой город. Твоя доставка.</p></header>
+  <main>
+    <section class="intro"><h1>Что доставим сегодня?</h1><p>Тестовая версия сервиса доставки по Белоярскому</p></section>
+    <nav class="tabs">
+      <button data-role="client" class="active">Клиент</button>
+      <button data-role="courier">Курьер</button>
+      <button data-role="admin">Админ</button>
+    </nav>
+    <section id="client" class="panel">
+      <h2>Новый заказ</h2>
+      <form id="orderForm">
+        <label>Что нужно доставить<select id="kind"><option>Покупки из магазина</option><option>Заказ из Ozon</option><option>Заказ из Wildberries</option><option>Посылка от человека</option></select></label>
+        <label>Откуда<input id="from" required placeholder="Адрес или пункт выдачи"></label>
+        <label>Куда<input id="to" required placeholder="Адрес доставки"></label>
+        <label>Комментарий<input id="note" placeholder="Например, позвонить при получении"></label>
+        <button class="primary" type="submit">Создать тестовый заказ</button>
+      </form>
+    </section>
+    <section id="courier" class="panel hidden"><h2>Заказы курьера</h2><div id="courierOrders"></div></section>
+    <section id="admin" class="panel hidden"><h2>Панель администратора</h2><p class="muted">Демонстрационный режим: заказы хранятся только в этом браузере.</p><div id="adminOrders"></div></section>
+    <section class="panel"><h2>Мои заказы</h2><div id="orders"></div></section>
+    <p class="disclaimer">Демонстрация BELGO. Заказы не отправляются реальным курьерам, оплата и интеграции пока не подключены.</p>
+  </main>
+  <script src="app.js"></script>
+</body></html>
