@@ -1,1 +1,11 @@
-{"name":"BELGO — Объятный город","short_name":"BELGO","start_url":"./","display":"standalone","background_color":"#F4F6F1","theme_color":"#142B35","lang":"ru","description":"Объятный город. Объятная доставка."}
+{
+  "name": "BELGO — Объятный город",
+  "short_name": "BELGO",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "background_color": "#F5F7F3",
+  "theme_color": "#142B35",
+  "lang": "ru",
+  "description": "Объятный город. Объятная доставка."
+}

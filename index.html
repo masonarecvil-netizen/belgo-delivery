@@ -2,7 +2,7 @@
 <html lang="ru">
 <head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<meta name="theme-color" content="#142B35"><meta name="description" content="BELGO — Объятный город. Объятная доставка.">
+<meta name="theme-color" content="#142B35"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="description" content="BELGO — Объятный город. Объятная доставка.">
 <link rel="manifest" href="manifest.webmanifest"><link rel="stylesheet" href="style.css">
 <title>BELGO — Объятная доставка</title>
 </head>
@@ -10,8 +10,8 @@
 <div class="app">
 <header class="header">
   <a class="logo" href="#"><span class="logo-icon">b.</span><span>BELGO</span></a>
-  <button class="city" id="locationBtn"><span class="city-pin">⌖</span><span><small>Ваш город</small><b>Белоярский</b></span><span class="down">⌄</span></button>
-  <button class="profile" id="profileBtn" aria-label="Профиль">Е</button>
+  <button class="city" id="locationBtn" type="button" aria-label="Текущий город Белоярский"><span class="city-pin">⌖</span><span><small>Ваш город</small><b>Белоярский</b></span><span class="down">⌄</span></button>
+  <button class="profile" id="profileBtn" type="button" aria-label="Открыть профиль">Е</button>
 </header>
 <main>
 <section class="hero">
@@ -20,7 +20,7 @@
     <div class="pill"><i></i> УЖЕ РЯДОМ</div>
     <h1>Объятный город.<br><span>Объятная доставка.</span></h1>
     <p>Покупки, посылки и важные мелочи —<br class="desktop"> доставим с заботой.</p>
-    <button class="hero-button" id="catalogBtn">Выбрать доставку <b>↗</b></button>
+    <button class="hero-button" id="catalogBtn" type="button">Выбрать доставку <b>↗</b></button>
   </div>
   <div class="hero-visual" aria-hidden="true">
     <div class="halo"></div><div class="blob"></div>
@@ -34,19 +34,19 @@
 <section class="services section" id="services">
  <div class="section-top"><div><div class="kicker">ВЫБИРАЙ, ЧТО НУЖНО</div><h2>Что доставим?</h2></div><span class="hint">4 услуги <b>✳</b></span></div>
  <div class="service-grid">
-  <button class="service-card card-market" data-service="Магазины">
+  <button type="button" class="service-card card-market" data-service="Магазины">
    <span class="card-top"><span class="service-emoji">🛍️</span><span class="round-arrow">↗</span></span>
    <span class="service-name">Из магазинов</span><span class="service-desc">Продукты и покупки</span><span class="card-art art-market">✳</span>
   </button>
-  <button class="service-card card-ozon" data-service="Ozon">
+  <button type="button" class="service-card card-ozon" data-service="Ozon">
    <span class="card-top"><span class="service-emoji">📦</span><span class="round-arrow">↗</span></span>
    <span class="service-name">Заказы Ozon</span><span class="service-desc">Заберём и привезём</span><span class="card-art art-ozon">O</span>
   </button>
-  <button class="service-card card-wb" data-service="Wildberries">
+  <button type="button" class="service-card card-wb" data-service="Wildberries">
    <span class="card-top"><span class="service-emoji">🛒</span><span class="round-arrow">↗</span></span>
    <span class="service-name">Заказы WB</span><span class="service-desc">До двери и без хлопот</span><span class="card-art art-wb">W</span>
   </button>
-  <button class="service-card card-parcel" data-service="Посылка">
+  <button type="button" class="service-card card-parcel" data-service="Посылка">
    <span class="card-top"><span class="service-emoji">💌</span><span class="round-arrow">↗</span></span>
    <span class="service-name">Передать посылку</span><span class="service-desc">От человека человеку</span><span class="card-art art-parcel">♡</span>
   </button>
@@ -67,19 +67,19 @@
 </section>
 </main>
 <nav class="bottom-nav">
- <button class="nav active"><span>⌂</span>Главная</button><button class="nav" id="ordersNav"><span>▤</span>Заказы</button><button class="nav" id="favoritesNav"><span>♡</span>Избранное</button><button class="nav" id="profileNav"><span>◯</span>Профиль</button>
+ <button type="button" class="nav active" aria-current="page"><span>⌂</span>Главная</button><button type="button" class="nav" id="ordersNav"><span>▤</span>Заказы</button><button type="button" class="nav" id="favoritesNav"><span>♡</span>Избранное</button><button type="button" class="nav" id="profileNav"><span>◯</span>Профиль</button>
 </nav>
 </div>
 
 <div class="overlay" id="overlay" hidden><section class="sheet" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
- <button class="close" id="closeModal">×</button><div class="kicker">BELGO • НОВЫЙ ЗАКАЗ</div><h2 id="modalTitle">Оформить доставку</h2><p class="sheet-sub">Заполни детали — пока это тестовый заказ.</p>
- <form id="orderForm">
-  <label>Услуга<select id="serviceSelect"><option>Магазины</option><option>Ozon</option><option>Wildberries</option><option>Посылка</option></select></label>
-  <label>Где забрать<input id="fromAddress" required placeholder="Адрес или название места"></label>
-  <label>Куда доставить<input id="toAddress" required placeholder="Улица, дом, квартира"></label>
-  <label>Комментарий<textarea id="comment" rows="2" placeholder="Дополнительная информация"></textarea></label>
-  <button class="submit" type="submit">Создать тестовый заказ <span>→</span></button>
- </form><p class="demo">Демо-режим: заказ хранится только в этом браузере. Общий сервер ещё не подключён.</p>
+ <button class="close" id="closeModal" type="button" aria-label="Закрыть окно">×</button><div class="kicker">BELGO • НОВЫЙ ЗАКАЗ</div><h2 id="modalTitle">Оформить доставку</h2><p class="sheet-sub">Заполни детали — пока это тестовый заказ.</p>
+ <form id="orderForm" autocomplete="on">
+  <label for="serviceSelect">Услуга<select id="serviceSelect" name="service"><option>Магазины</option><option>Ozon</option><option>Wildberries</option><option>Посылка</option></select></label>
+  <label for="fromAddress">Где забрать<input id="fromAddress" name="fromAddress" autocomplete="street-address" required minlength="3" maxlength="120" placeholder="Адрес или название места"></label>
+  <label for="toAddress">Куда доставить<input id="toAddress" name="toAddress" autocomplete="street-address" required minlength="3" maxlength="120" placeholder="Улица, дом, квартира"></label>
+  <label for="comment">Комментарий<textarea id="comment" name="comment" rows="2" maxlength="500" placeholder="Дополнительная информация"></textarea></label>
+  <button class="submit" type="submit">Сохранить заказ <span>→</span></button>
+ </form><p class="demo">Демо-режим: заказ сохранится только в этом браузере. Общий сервер и передача заказа курьеру пока не подключены.</p>
 </section></div>
 <div class="toast" id="toast" role="status" aria-live="polite"></div>
 <script src="app.js"></script>
