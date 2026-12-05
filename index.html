@@ -76,7 +76,18 @@
  <form id="orderForm" autocomplete="on">
   <label for="serviceSelect">Услуга<select id="serviceSelect" name="service"><option>Магазины</option><option>Ozon</option><option>Wildberries</option><option>Посылка</option></select></label>
   <label for="fromAddress">Где забрать<input id="fromAddress" name="fromAddress" autocomplete="street-address" required minlength="3" maxlength="120" placeholder="Адрес или название места"></label>
-  <label for="toAddress">Куда доставить<input id="toAddress" name="toAddress" autocomplete="street-address" required minlength="3" maxlength="120" placeholder="Улица, дом, квартира"></label>
+  <label for="toAddress">Куда доставить<input id="toAddress" name="toAddress" autocomplete="street-address" required minlength="3" maxlength="120" placeholder="Улица, дом, квартира"></label><label for="phone">Номер телефона
+  <input
+    id="phone"
+    name="phone"
+    type="tel"
+    autocomplete="tel"
+    placeholder="+7 900 000-00-00"
+    pattern="\+7[0-9]{10}"
+    maxlength="12"
+    required
+  >
+</label>
   <label for="comment">Комментарий<textarea id="comment" name="comment" rows="2" maxlength="500" placeholder="Дополнительная информация"></textarea></label>
   <button class="submit" type="submit">Сохранить заказ <span>→</span></button>
  </form><p class="demo">Демо-режим: заказ сохранится только в этом браузере. Общий сервер и передача заказа курьеру пока не подключены.</p>
