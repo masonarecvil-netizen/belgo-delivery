@@ -121,6 +121,7 @@ if (authPhone && sendCodeBtn) {
       return;
     }
 
-    alert('Интерфейс готов. Отправка SMS будет подключена после настройки сервера.');
+document.getElementById('authScreen').style.display = 'none';
+document.querySelector('.app').style.display = 'block';
   });
 }
