@@ -121,6 +121,24 @@ if (authPhone && sendCodeBtn) {
       return;
     }
 
+    const authScreen = document.getElementById('authScreen');
+    const app = document.querySelector('.app');
+
+    if (authScreen) authScreen.style.display = 'none';
+    if (app) app.style.display = 'block';
+  });
+}
+
+
+if (authPhone && sendCodeBtn) {
+  sendCodeBtn.addEventListener('click', () => {
+    const phone = authPhone.value.trim();
+
+    if (!/^\+7\d{10}$/.test(phone)) {
+      alert('Введите номер в формате +79001234567');
+      return;
+    }
+
 document.getElementById('authScreen').style.display = 'none';
 document.querySelector('.app').style.display = 'block';
   });
