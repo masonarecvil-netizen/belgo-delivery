@@ -6,7 +6,22 @@
 <link rel="manifest" href="manifest.webmanifest"><link rel="stylesheet" href="style.css">
 <title>BELGO — Объятная доставка</title>
 </head>
-<body>
+<body><div id="authScreen" class="auth-screen">
+  <div class="auth-card">
+    <div class="auth-logo">BELGO</div>
+    <h1>Добро пожаловать!</h1>
+    <p>Войди или зарегистрируйся по номеру телефона</p>
+
+    <label for="authPhone">Номер телефона</label>
+    <input id="authPhone" type="tel" placeholder="+7 900 000-00-00">
+
+    <button id="sendCodeBtn" type="button">Получить код</button>
+
+    <p class="auth-note">
+      Подтверждение по SMS подключим после настройки сервера.
+    </p>
+  </div>
+</div>
 <div class="app">
 <header class="header">
   <a class="logo" href="#"><span class="logo-icon">b.</span><span>BELGO</span></a>
