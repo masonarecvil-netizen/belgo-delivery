@@ -109,3 +109,18 @@ form.addEventListener('submit', (event) => {
 if ('serviceWorker' in navigator) {
   window.addEventListener('load', () => navigator.serviceWorker.register('./sw.js').catch(() => notify('Офлайн-режим пока недоступен.')));
 }
+const authPhone = document.getElementById('authPhone');
+const sendCodeBtn = document.getElementById('sendCodeBtn');
+
+if (authPhone && sendCodeBtn) {
+  sendCodeBtn.addEventListener('click', () => {
+    const phone = authPhone.value.trim();
+
+    if (!/^\+7\d{10}$/.test(phone)) {
+      alert('Введите номер в формате +79001234567');
+      return;
+    }
+
+    alert('Интерфейс готов. Отправка SMS будет подключена после настройки сервера.');
+  });
+}
