@@ -109,4 +109,11 @@ button{cursor:pointer}
 .auth-card .auth-note {
   margin-top: 18px;
   font-size: 12px;
+  .app {
+  display: block !important;
+}
+
+.auth-screen {
+  display: flex;
+}
 }
