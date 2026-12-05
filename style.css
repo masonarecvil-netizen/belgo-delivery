@@ -32,4 +32,72 @@ button{cursor:pointer}
 @media(max-width:360px){.app{padding-left:14px;padding-right:14px}.hero{padding-left:19px;padding-right:19px}.hero h1{font-size:31px}.service-card{padding:13px;min-height:164px}.service-name{font-size:13px}.service-desc{font-size:10px}}
 @media(prefers-reduced-motion:reduce){*{scroll-behavior:auto!important;transition:none!important}}
 /* Личные разделы и история заказов */
-.info-content{margin-top:18px}.saved-list{display:grid;gap:12px}.saved-card{padding:16px;border:1px solid var(--line);border-radius:16px;background:#fbfcf9}.saved-card p{margin:9px 0;color:#52636a;font-size:13px;line-height:1.5;overflow-wrap:anywhere}.saved-card small{display:block;color:var(--muted);font-size:11px}.saved-card-top{display:flex;align-items:center;justify-content:space-between;gap:12px}.saved-card-top b,.favorite-card>b{font-size:15px}.saved-card-top span{padding:5px 9px;border-radius:20px;background:#eff5e5;color:#607b35;font-size:11px;font-weight:800}.text-action{margin-top:12px;padding:8px 0;border:0;background:transparent;color:#7a8f48;font-size:12px;font-weight:800}.favorite-card{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap}.favorite-card .submit{min-height:40px;padding:10px 13px;font-size:12px}.empty-state{display:grid;justify-items:center;gap:9px;padding:28px 12px;text-align:center}.empty-state>span{font-size:34px;color:#91b64c}.empty-state>b{font-size:16px}.empty-state p,.profile-summary p{margin:0;color:var(--muted);font-size:13px;line-height:1.5}.empty-state .submit{margin-top:8px}.profile-summary{display:flex;align-items:center;gap:13px;margin-bottom:16px}.profile-avatar{display:grid;place-items:center;width:48px;height:48px;border-radius:50%;background:var(--navy);color:var(--lime);font-weight:800;font-size:18px}.profile-summary b{display:block;margin-bottom:3px}.info-content>.submit{width:100%;margin-top:14px}.sheet .saved-card+.saved-card{margin-top:10px}
+.info-content{margin-top:18px}.saved-list{display:grid;gap:12px}.saved-card{padding:16px;border:1px solid var(--line);border-radius:16px;background:#fbfcf9}.saved-card p{margin:9px 0;color:#52636a;font-size:13px;line-height:1.5;overflow-wrap:anywhere}.saved-card small{display:block;color:var(--muted);font-size:11px}.saved-card-top{display:flex;align-items:center;justify-content:space-between;gap:12px}.saved-card-top b,.favorite-card>b{font-size:15px}.saved-card-top span{padding:5px 9px;border-radius:20px;background:#eff5e5;color:#607b35;font-size:11px;font-weight:800}.text-action{margin-top:12px;padding:8px 0;border:0;background:transparent;color:#7a8f48;font-size:12px;font-weight:800}.favorite-card{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap}.favorite-card .submit{min-height:40px;padding:10px 13px;font-size:12px}.empty-state{display:grid;justify-items:center;gap:9px;padding:28px 12px;text-align:center}.empty-state>span{font-size:34px;color:#91b64c}.empty-state>b{font-size:16px}.empty-state p,.profile-summary p{margin:0;color:var(--muted);font-size:13px;line-height:1.5}.empty-state .submit{margin-top:8px}.profile-summary{display:flex;align-items:center;gap:13px;margin-bottom:16px}.profile-avatar{display:grid;place-items:center;width:48px;height:48px;border-radius:50%;background:var(--navy);color:var(--lime);font-weight:800;font-size:18px}.profile-summary b{display:block;margin-bottom:3px}.info-content>.submit{width:100%;margin-top:14px}.sheet .saved-card+.saved-card{margin-top:10px}.auth-screen {
+  position: fixed;
+  inset: 0;
+  z-index: 9999;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 24px;
+  background: #142b35;
+}
+
+.auth-card {
+  width: 100%;
+  max-width: 420px;
+  padding: 30px 24px;
+  border-radius: 24px;
+  background: #ffffff;
+  color: #172d36;
+}
+
+.auth-logo {
+  font-size: 30px;
+  font-weight: 800;
+  letter-spacing: 2px;
+  color: #142b35;
+  margin-bottom: 32px;
+}
+
+.auth-card h1 {
+  font-size: 26px;
+  margin: 0 0 10px;
+}
+
+.auth-card p {
+  color: #66777d;
+  line-height: 1.5;
+}
+
+.auth-card label {
+  display: block;
+  margin: 24px 0 8px;
+  font-weight: 700;
+}
+
+.auth-card input {
+  width: 100%;
+  box-sizing: border-box;
+  padding: 16px;
+  border: 1px solid #dce4e6;
+  border-radius: 12px;
+  font-size: 16px;
+}
+
+.auth-card button {
+  width: 100%;
+  margin-top: 16px;
+  padding: 17px;
+  border: 0;
+  border-radius: 12px;
+  background: #d5ff65;
+  color: #142b35;
+  font-size: 16px;
+  font-weight: 800;
+}
+
+.auth-card .auth-note {
+  margin-top: 18px;
+  font-size: 12px;
+}
